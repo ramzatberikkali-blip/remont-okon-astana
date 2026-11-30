@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт пластиковых окон и дверей — быстрый выезд и расчёт</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --ink: #101828;
+      --muted: #475467;
+      --line: #d0d5dd;
+      --accent: #0f62fe;
+      --accent-dark: #0043ce;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(16, 24, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e4e7ec;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 9px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      border: 1px solid #dbe6ff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 6vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 680px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .perk {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e4e7ec;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 16px 0;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .grid-services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #e4e7ec;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(16, 24, 40, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: var(--accent-dark);
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid #e4e7ec;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .option-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .qty-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid #e4e7ec;
+      padding-top: 16px;
+    }
+
+    .total-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .discount-note {
+      font-size: 13px;
+      color: var(--whatsapp-dark);
+      font-weight: 700;
+    }
+
+    .quick-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 30;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+      border-radius: 999px;
+      padding: 14px 18px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .hero-card, .calc-box {
+        padding: 18px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .nav-actions .btn {
+        width: auto;
+      }
+      .floating-wa {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="brandName">Мастер Окон</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-sm btn-ghost" id="headerPhoneLink" href="tel:+77770201107">Позвонить</a>
+        <a class="btn btn-sm btn-wa" id="headerWaLink" href="#">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="badge" id="cityBadge">Ремонт окон и дверей • Выезд в день обращения</span>
+        <h1>Дует из окна, провисла створка или сломался замок? Починим аккуратно и быстро</h1>
+        <p class="lead">
+          Регулировка фурнитуры, замена уплотнителя, ремонт балконных и входных дверей, устранение продувания и конденсата. Напишите в WhatsApp — рассчитаем стоимость по фото или видео за 2 минуты.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" id="heroWaBtn" href="#">Написать в WhatsApp</a>
+          <a class="btn btn-primary" href="#calculator">Рассчитать стоимость</a>
+        </div>
+        <div class="perks">
+          <div class="perk">Быстрый выезд мастера</div>
+          <div class="perk">Честная цена до начала работ</div>
+          <div class="perk">Скидка 10% от 2-х окон</div>
+          <div class="perk">Гарантия на работы и детали</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Основные услуги</h2>
+      <div class="grid-services" id="servicesGrid"></div>
+    </section>
+
+    <section id="calculator">
+      <h2 class="section-title">Быстрый расчёт стоимости</h2>
+      <div class="calc-box">
+        <p class="lead" style="margin-bottom: 0;">
+          Отметьте проблему и выберите количество окон — расчёт сразу отправится в WhatsApp одним нажатием.
+        </p>
+
+        <div class="options-list" id="calcOptions"></div>
+
+        <div class="qty-row">
+          <div>
+            <strong>Количество окон / створок:</strong>
+            <div class="discount-note" id="discountHint">При выборе от 2 штук действует скидка 10%</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" id="minusBtn" aria-label="Уменьшить">−</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button type="button" class="qty-btn" id="plusBtn" aria-label="Увеличить">+</button>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <div>
+            <div style="font-size: 13px; color: var(--muted);">Ориентировочная стоимость:</div>
+            <div class="total-price" id="totalPrice">0 ₸</div>
+          </div>
+          <button type="button" class="btn btn-wa" id="sendCalcWaBtn">Отправить расчёт в WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="request">
+      <h2 class="section-title">Оставить быструю заявку в WhatsApp</h2>
+      <div class="calc-box">
+        <p class="lead" style="margin-bottom: 4px;">
+          Укажите имя и что случилось с окном или дверью — откроется готовое сообщение в WhatsApp.
+        </p>
+        <div class="quick-form">
+          <input class="input" type="text" id="clientName" placeholder="Ваше имя" />
+          <input class="input" type="text" id="clientIssue" placeholder="Например: дует с балконной двери" />
+          <button type="button" class="btn btn-wa" id="sendFormWaBtn">Перейти в WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn btn-wa floating-wa" id="floatingWaBtn" href="#">WhatsApp</a>
+
+  <footer>
+    <div class="container">
+      <span id="footerText">Мастер Окон • WhatsApp: +7 (777) 020-11-07</span>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      brandName: "Мастер Окон",
+      city: "Астана",
+      whatsappPhone: "77770201107",
+      displayPhone: "+7 (777) 020-11-07",
+      currency: "₸",
+      discountThreshold: 2,
+      discountPercent: 10
+    };
+
+    const SERVICES = [
+      {
+        id: "regulirovka",
+        title: "Регулировка окон и дверей",
+        desc: "Убираем задевание створки, сквозняки и перекос прижима зима/лето.",
+        price: 3500,
+        unit: "за створку"
+      },
+      {
+        id: "uplotnitel",
+        title: "Замена уплотнителя",
+        desc: "Меняем изношенную резинку по контуру — уходит продувание и шум с улицы.",
+        price: 6000,
+        unit: "от"
+      },
+      {
+        id: "furnitura",
+        title: "Ремонт и замена фурнитуры",
+        desc: "Меняем сломанные ручки, ножницы, замки и прижимные механизмы.",
+        price: 7500,
+        unit: "от"
+      },
+      {
+        id: "dveri",
+        title: "Ремонт балконных и ПВХ-дверей",
+        desc: "Устраняем провисание, настраиваем прижим и меняем защёлки/петли.",
+        price: 5500,
+        unit: "от"
+      }
+    ];
+
+    let qty = 1;
+    const selectedIds = new Set(["regulirovka"]);
+
+    function buildWaUrl(message) {
+      return "https://wa.me/" + SITE_CONFIG.whatsappPhone + "?text=" + encodeURIComponent(message);
+    }
+
+    function formatMoney(num) {
+      return Math.round(num).toLocaleString("ru-RU") + " " + SITE_CONFIG.currency;
+    }
+
+    function applyBranding() {
+      document.getElementById("brandName").textContent = SITE_CONFIG.brandName;
+      document.getElementById("cityBadge").textContent =
+        SITE_CONFIG.city + " • Ремонт окон и дверей в день обращения";
+      document.getElementById("footerText").textContent =
+        SITE_CONFIG.brandName + " (" + SITE_CONFIG.city + ") • Тел./WhatsApp: " + SITE_CONFIG.displayPhone;
+
+      const phoneHref = "tel:+" + SITE_CONFIG.whatsappPhone;
+      document.getElementById("headerPhoneLink").href = phoneHref;
+
+      const defaultMsg = "Здравствуйте! Нужен ремонт окон/дверей (" + SITE_CONFIG.city + "). Подскажите по стоимости и выезду.";
+      const waHref = buildWaUrl(defaultMsg);
+      document.getElementById("headerWaLink").href = waHref;
+      document.getElementById("heroWaBtn").href = waHref;
+      document.getElementById("floatingWaBtn").href = waHref;
+    }
+
+    function renderServicesAndOptions() {
+      const grid = document.getElementById("servicesGrid");
+      const optionsBox = document.getElementById("calcOptions");
+      grid.innerHTML = "";
+      optionsBox.innerHTML = "";
+
+      SERVICES.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const itemMsg = "Здравствуйте! Интересует услуга: " + item.title + " (" + SITE_CONFIG.city + ").";
+        card.innerHTML =
+          "<div>" +
+            "<h3>" + item.title + "</h3>" +
+            "<p>" + item.desc + "</p>" +
+            "<div class=\"price-tag\">" + item.unit + " " + formatMoney(item.price) + "</div>" +
+          "</div>" +
+          "<a class=\"btn btn-sm btn-wa\" href=\"" + buildWaUrl(itemMsg) + "\">Заказать в WhatsApp</a>";
+        grid.appendChild(card);
+
+        const label = document.createElement("label");
+        label.className = "option-item";
+        const checkedAttr = selectedIds.has(item.id) ? " checked" : "";
+        label.innerHTML =
+          "<span style=\"display:flex;align-items:center;gap:10px;\">" +
+            "<input type=\"checkbox\" value=\"" + item.id + "\"" + checkedAttr + " />" +
+            "<span>" + item.title + "</span>" +
+          "</span>" +
+          "<span style=\"color:var(--muted);white-space:nowrap;\">" + formatMoney(item.price) + "</span>";
+
+        const checkbox = label.querySelector("input");
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            selectedIds.add(item.id);
+          } else {
+            selectedIds.delete(item.id);
+          }
+          updateCalculator();
+        });
+
+        optionsBox.appendChild(label);
+      });
+    }
+
+    function updateCalculator() {
+      document.getElementById("qtyVal").textContent = String(qty);
+
+      let baseSum = 0;
+      const chosenNames = [];
+      SERVICES.forEach((s) => {
+        if (selectedIds.has(s.id)) {
+          baseSum += s.price;
+          chosenNames.push(s.title);
+        }
+      });
+
+      let subtotal = baseSum * qty;
+      const hasDiscount = qty >= SITE_CONFIG.discountThreshold && subtotal > 0;
+      const finalSum = hasDiscount
+        ? subtotal * (1 - SITE_CONFIG.discountPercent / 100)
+        : subtotal;
+
+      document.getElementById("totalPrice").textContent = formatMoney(finalSum);
+      document.getElementById("discountHint").textContent = hasDiscount
+        ? "Применена скидка " + SITE_CONFIG.discountPercent + "% (от " + SITE_CONFIG.discountThreshold + " шт.)"
+        : "При выборе от " + SITE_CONFIG.discountThreshold + " шт. действует скидка " + SITE_CONFIG.discountPercent + "%";
+
+      const sendBtn = document.getElementById("sendCalcWaBtn");
+      sendBtn.onclick = () => {
+        const servicesText = chosenNames.length ? chosenNames.join(", ") : "Нужна диагностика";
+        const msg =
+          "Здравствуйте! Хочу рассчитать ремонт окон/дверей (" + SITE_CONFIG.city + ").\n" +
+          "Работы: " + servicesText + "\n" +
+          "Количество: " + qty + "\n" +
+          "Предварительный расчёт: " + formatMoney(finalSum);
+        window.location.href = buildWaUrl(msg);
+      };
+    }
+
+    document.getElementById("minusBtn").addEventListener("click", () => {
+      if (qty > 1) {
+        qty -= 1;
+        updateCalculator();
+      }
+    });
+
+    document.getElementById("plusBtn").addEventListener("click", () => {
+      if (qty < 30) {
+        qty += 1;
+        updateCalculator();
+      }
+    });
+
+    document.getElementById("sendFormWaBtn").addEventListener("click", () => {
+      const name = document.getElementById("clientName").value.trim() || "Клиент";
+      const issue = document.getElementById("clientIssue").value.trim() || "Нужен ремонт окна/двери";
+      const msg =
+        "Здравствуйте! Меня зовут " + name + " (" + SITE_CONFIG.city + ").\n" +
+        "Задача: " + issue;
+      window.location.href = buildWaUrl(msg);
+    });
+
+    applyBranding();
+    renderServicesAndOptions();
+    updateCalculator();
+  </script>
+</body>
+</html>
